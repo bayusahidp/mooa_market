@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOOA MARKET - Mobile App Mockup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              purple: '#4B4398',
+              'purple-dark': '#38316E',
+              'purple-light': '#EDECF5',
+              yellow: '#F8B800',
+            },
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="icons.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #E9EAF0; }
+    .phone {
+      width: 375px; height: 812px; background: #fff; border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15); overflow: hidden;
+      position: relative; border: 10px solid #1a1a1a;
+    }
+    .phone-scroll { height: 100%; overflow-y: auto; }
+    .phone-scroll::-webkit-scrollbar { display: none; }
+    .notch {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 150px; height: 28px; background: #1a1a1a;
+      border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; z-index: 50;
+    }
+    .screen-label { text-align: center; font-weight: 600; color: #4B4398; margin-bottom: 12px; font-size: 14px; }
+  </style>
+</head>
+<body class="p-8">
+  <header class="max-w-5xl mx-auto mb-10 text-center">
+    <h1 class="text-3xl font-bold text-brand-purple">MOOA MARKET</h1>
+    <p class="text-gray-500 mt-1">Mobile App Mockup · Minimarket Online Ecer & Grosir · Kab. Bone</p>
+    <div class="flex justify-center gap-3 mt-4 text-sm">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white shadow-sm">
+        <span class="w-4 h-4 rounded-full" style="background:#4B4398"></span> Primary #4B4398</span>
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white shadow-sm">
+        <span class="w-4 h-4 rounded-full" style="background:#F8B800"></span> Accent #F8B800</span>
+    </div>
+  </header>
+
+  <div class="flex flex-wrap gap-10 justify-center items-start max-w-[1800px] mx-auto">
+    <div id="screens" class="contents"></div>
+  </div>
+
+  <script>
+    const LOGO = "../img/mooa-logo-transparent.png";
+
+    function statusBar(dark) {
+      const c = dark ? 'text-white' : 'text-gray-900';
+      return `<div class="flex justify-between items-center px-6 pt-3 text-xs font-semibold ${c}">
+        <span>9:41</span><span class="flex items-center gap-1.5">${icon('signal','w-4 h-4')}${icon('wifi','w-4 h-4')}${icon('battery','w-5 h-5')}</span></div>`;
+    }
+    function bottomNav(active) {
+      const items = [['home','Home'],['search','Cari'],['cart','Keranjang'],['box','Pesanan'],['user','Profil']];
+      return `<div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around py-2">
+        ${items.map((it,i)=>`<div class="flex flex-col items-center gap-1 text-[10px] ${i===active?'text-brand-purple font-semibold':'text-gray-400'}">
+          ${icon(it[0], 'w-6 h-6')}${it[1]}</div>`).join('')}
+      </div>`;
+    }
+
+    const screens = [];
+
+    // 01 SPLASH
+    screens.push(`<div><div class="screen-label">01 · Splash</div>
+      <div class="phone"><div class="notch"></div>
+        <div class="phone-scroll bg-brand-purple flex flex-col items-center justify-center text-white">
+          <img src="${LOGO}" class="w-36 h-36 object-contain mb-6" />
+          <h2 class="text-2xl font-bold">MOOA MARKET</h2>
+          <p class="text-sm text-purple-200 mt-2">Belanja Hemat, Ecer & Grosir</p>
+        </div>
+      </div></div>`);
+
+    // 02 LOGIN
+    screens.push(`<div><div class="screen-label">02 · Login</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll p-6 pt-10">
+        <img src="${LOGO}" class="w-20 h-20 object-contain" />
+        <h2 class="text-2xl font-bold mt-6">Masuk</h2>
+        <p class="text-gray-500 text-sm mt-1">Selamat datang kembali!</p>
+        <label class="block text-sm font-medium mt-8 mb-2">Nomor HP</label>
+        <input class="w-full py-3 px-4 rounded-xl border border-gray-200 text-sm" placeholder="08xxxxxxxxxx" />
+        <label class="block text-sm font-medium mt-4 mb-2">Password</label>
+        <div class="relative"><input type="password" class="w-full py-3 px-4 rounded-xl border border-gray-200 text-sm" placeholder="••••••••" />
+          <span class="absolute right-4 top-3 text-gray-400">${icon('eye','w-5 h-5')}</span></div>
+        <p class="text-right text-sm text-brand-purple font-medium mt-3">Lupa Password?</p>
+        <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl mt-6">Masuk</button>
+        <p class="text-center text-sm text-gray-500 mt-6">Belum punya akun? <span class="text-brand-purple font-semibold">Daftar</span></p>
+      </div></div></div>`);
+
+    // 03 REGISTER
+    screens.push(`<div><div class="screen-label">03 · Register</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll">
+        ${statusBar(false)}
+        <div class="px-6 pt-4">
+          <span class="text-gray-700">${icon('back','w-6 h-6')}</span>
+          <h2 class="text-2xl font-bold mt-4">Daftar Akun</h2>
+          <p class="text-gray-500 text-sm mt-1">Buat akun untuk mulai belanja</p>
+          <label class="block text-sm font-medium mt-6 mb-2">Nama Lengkap</label>
+          <input class="w-full py-3 px-4 rounded-xl border border-gray-200 text-sm" placeholder="Masukkan nama lengkap" />
+          <label class="block text-sm font-medium mt-4 mb-2">Nomor HP</label>
+          <input class="w-full py-3 px-4 rounded-xl border border-gray-200 text-sm" placeholder="08xxxxxxxxxx" />
+          <label class="block text-sm font-medium mt-4 mb-2">Email (opsional)</label>
+          <input class="w-full py-3 px-4 rounded-xl border border-gray-200 text-sm" placeholder="email@contoh.com" />
+          <label class="block text-sm font-medium mt-4 mb-2">Password</label>
+          <input type="password" class="w-full py-3 px-4 rounded-xl border border-gray-200 text-sm" placeholder="Minimal 8 karakter" />
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl mt-6">Daftar</button>
+          <p class="text-center text-sm text-gray-500 mt-5">Sudah punya akun? <span class="text-brand-purple font-semibold">Masuk</span></p>
+        </div>
+      </div></div></div>`);
+
+    // 04 OTP
+    screens.push(`<div><div class="screen-label">04 · Verifikasi OTP</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll">
+        ${statusBar(false)}
+        <div class="px-6 pt-4">
+          <span class="text-gray-700">${icon('back','w-6 h-6')}</span>
+          <h2 class="text-2xl font-bold mt-6">Verifikasi OTP</h2>
+          <p class="text-gray-500 text-sm mt-2">Masukkan 4 digit kode yang dikirim ke</p>
+          <p class="text-brand-purple font-semibold text-sm">+62 812-3456-7890</p>
+          <div class="flex gap-4 mt-8">
+            <div class="w-16 h-16 rounded-xl border-2 border-brand-purple flex items-center justify-center text-2xl font-bold">1</div>
+            <div class="w-16 h-16 rounded-xl border-2 border-brand-purple flex items-center justify-center text-2xl font-bold">2</div>
+            <div class="w-16 h-16 rounded-xl border border-gray-200"></div>
+            <div class="w-16 h-16 rounded-xl border border-gray-200"></div>
+          </div>
+          <p class="text-center text-sm text-gray-500 mt-8">Kirim ulang kode dalam 00:45</p>
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl mt-6">Verifikasi</button>
+        </div>
+      </div></div></div>`);
+
+    // 05 HOME
+    const cats = [['rice','Sembako'],['drink','Minuman'],['care','Perawatan'],['snack','Snack']];
+    screens.push(`<div><div class="screen-label">05 · Home</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50 pb-20">
+        <div class="bg-brand-purple pb-6 rounded-b-3xl">
+          ${statusBar(true)}
+          <div class="flex items-center justify-between px-6 pt-3">
+            <div class="flex items-center gap-3">
+              <img src="${LOGO}" class="w-9 h-9 object-contain bg-white rounded-lg p-1" />
+              <span class="text-white font-bold text-lg">MOOA MARKET</span>
+            </div>
+            <span class="text-white">${icon('bell','w-6 h-6')}</span>
+          </div>
+          <div class="mx-6 mt-4 bg-white rounded-xl px-4 py-3 text-sm text-gray-400 flex items-center gap-2">
+            ${icon('search','w-4 h-4')} Cari produk...</div>
+        </div>
+        <div class="px-6 mt-5">
+          <h3 class="font-bold">Kategori</h3>
+          <div class="flex gap-3 mt-3">
+            ${cats.map(c=>`<div class="flex-1 bg-white rounded-2xl border border-gray-200 py-3 flex flex-col items-center gap-1.5">
+              <span class="text-brand-purple">${icon(c[0],'w-7 h-7')}</span><span class="text-[10px] text-gray-500">${c[1]}</span></div>`).join('')}
+          </div>
+          <div class="bg-brand-yellow rounded-2xl p-5 mt-5">
+            <h3 class="font-bold text-lg">Promo Grosir</h3>
+            <p class="text-sm">Hemat s/d 20% beli banyak</p>
+            <p class="text-xs font-semibold text-brand-purple mt-2">Belanja Sekarang →</p>
+          </div>
+          <div class="flex justify-between items-center mt-6">
+            <h3 class="font-bold">Produk Populer</h3><span class="text-xs text-brand-purple">Lihat semua</span></div>
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            ${[['Minyak Goreng 1L','Rp 18.000'],['Beras 5kg','Rp 62.000']].map(p=>`
+              <div class="bg-white rounded-2xl border border-gray-200 p-3">
+                <div class="bg-brand-purple-light rounded-xl h-28 flex items-center justify-center text-brand-purple">${icon('box','w-12 h-12')}</div>
+                <p class="text-sm font-medium mt-2">${p[0]}</p>
+                <p class="font-bold text-brand-purple mt-1">${p[1]}</p></div>`).join('')}
+          </div>
+        </div>
+        ${bottomNav(0)}
+      </div></div></div>`);
+
+    // DETAIL PRODUK
+    screens.push(`<div><div class="screen-label">07 · Detail Produk</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll">
+        <div class="bg-brand-purple-light h-80 relative">
+          ${statusBar(false)}
+          <div class="flex justify-between px-6 pt-3 text-gray-700">${icon('back','w-6 h-6')}${icon('cart','w-6 h-6')}</div>
+          <div class="flex items-center justify-center h-52 text-brand-purple">${icon('box','w-24 h-24')}</div>
+        </div>
+        <div class="bg-white rounded-t-3xl -mt-6 relative p-6">
+          <h2 class="text-xl font-bold">Minyak Goreng Bimoli 1L</h2>
+          <p class="text-sm text-gray-500 mt-1">Kategori: Sembako</p>
+          <h3 class="font-bold mt-4">Pilih Harga</h3>
+          <div class="flex gap-3 mt-3">
+            <div class="flex-1 rounded-xl border-2 border-brand-purple p-3">
+              <p class="text-xs text-gray-500">Ecer (1-11 pcs)</p><p class="font-bold text-brand-purple mt-1">Rp 18.000</p></div>
+            <div class="flex-1 rounded-xl border border-gray-200 p-3">
+              <p class="text-xs text-gray-500">Grosir (≥12 pcs)</p><p class="font-bold mt-1">Rp 16.500</p></div>
+          </div>
+          <h3 class="font-bold mt-5">Deskripsi</h3>
+          <p class="text-sm text-gray-500 mt-2">Minyak goreng kelapa sawit berkualitas, jernih dan sehat untuk kebutuhan memasak harian.</p>
+          <h3 class="font-bold mt-5">Jumlah</h3>
+          <div class="flex items-center gap-3 mt-3">
+            <div class="w-11 h-11 rounded-lg border border-gray-200 flex items-center justify-center text-gray-700">${icon('minus','w-5 h-5')}</div>
+            <span class="w-11 text-center font-semibold">1</span>
+            <div class="w-11 h-11 rounded-lg border border-gray-200 flex items-center justify-center text-brand-purple">${icon('plus','w-5 h-5')}</div>
+          </div>
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl mt-8 flex items-center justify-center gap-2">${icon('cart','w-5 h-5')} Keranjang · Rp 18.000</button>
+        </div>
+      </div></div></div>`);
+
+    // 07 KERANJANG
+    function cartItem(name, tier, price, qty) {
+      return `<div class="bg-white rounded-2xl border border-gray-200 p-3 flex gap-3 mb-3">
+        <div class="w-[76px] h-[76px] bg-brand-purple-light rounded-xl flex items-center justify-center text-brand-purple">${icon('box','w-9 h-9')}</div>
+        <div class="flex-1">
+          <p class="font-semibold text-sm">${name}</p>
+          <p class="text-[11px] text-gray-500 mt-0.5">${tier}</p>
+          <div class="flex items-center justify-between mt-2">
+            <p class="font-bold text-brand-purple">${price}</p>
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-brand-purple-light text-brand-purple flex items-center justify-center">${icon('minus','w-4 h-4')}</div>
+              <span class="text-sm font-semibold w-5 text-center">${qty}</span>
+              <div class="w-7 h-7 rounded-lg bg-brand-purple text-white flex items-center justify-center">${icon('plus','w-4 h-4')}</div>
+            </div></div></div></div>`;
+    }
+    screens.push(`<div><div class="screen-label">08 · Keranjang</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Keranjang</span></div>
+        <div class="px-6 mt-4 pb-64">
+          <div class="flex items-center gap-2 mb-3 text-sm font-semibold"><span class="text-brand-purple">${icon('store','w-5 h-5')}</span> MOOA MARKET · Watampone</div>
+          ${cartItem('Minyak Goreng 1L','Grosir ≥12 pcs','Rp 16.500','12')}
+          ${cartItem('Beras Premium 5kg','Ecer','Rp 62.000','2')}
+          ${cartItem('Gula Pasir 1kg','Ecer','Rp 15.000','3')}
+          <div class="bg-yellow-100 rounded-xl px-4 py-3 text-xs text-yellow-800 flex items-center gap-2 mb-3">
+            <span class="shrink-0">${icon('tag','w-4 h-4')}</span> Beli 12+ Minyak → harga grosir aktif!</div>
+          <div class="bg-white rounded-2xl border border-gray-200 p-4">
+            <label class="flex items-center gap-2 text-sm font-medium mb-2"><span class="text-brand-purple">${icon('note','w-4 h-4')}</span> Catatan untuk Toko</label>
+            <input class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="Contoh: pisahkan beras, jangan ditumpuk" />
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-6">
+          <div class="flex justify-between text-sm mb-4"><span class="text-gray-500">Subtotal (17 item)</span><span class="font-semibold">Rp 367.000</span></div>
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl">Lanjut ke Checkout</button>
+        </div>
+      </div></div></div>`);
+
+    // 08 CHECKOUT
+    function payOpt(ic, label, sel) {
+      return `<div class="rounded-xl border ${sel?'border-2 border-brand-purple':'border-gray-200'} p-4 flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3"><span class="text-brand-purple">${icon(ic,'w-5 h-5')}</span><span class="text-sm font-medium">${label}</span></div>
+        <span class="w-5 h-5 rounded-full border-2 ${sel?'border-brand-purple bg-brand-purple':'border-gray-300'} flex items-center justify-center text-white">${sel?icon('check','w-3 h-3'):''}</span></div>`;
+    }
+    screens.push(`<div><div class="screen-label">09 · Checkout</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Checkout</span></div>
+        <div class="px-6 mt-4 pb-72">
+          <div class="bg-white rounded-2xl border border-gray-200 p-4">
+            <div class="flex justify-between"><span class="text-sm font-semibold flex items-center gap-2 text-brand-purple">${icon('pin','w-4 h-4')}<span class="text-gray-900">Alamat Pengiriman</span></span><span class="text-xs text-brand-purple">Ubah</span></div>
+            <p class="text-sm mt-2">Rumah · Ahmad</p>
+            <p class="text-xs text-gray-500">Jl. Ahmad Yani No.12, Watampone, Bone</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-200 p-3 flex gap-3 mt-3">
+            <div class="w-28 h-[86px] bg-brand-purple-light rounded-xl flex items-center justify-center text-brand-purple">${icon('map','w-9 h-9')}</div>
+            <div><p class="text-sm font-semibold">Jarak: 4.2 km</p><p class="text-xs text-gray-500 mt-1">Zona 2 (3-6 km)</p>
+              <p class="font-bold text-brand-purple mt-2">Ongkir: Rp 8.000</p></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-200 p-4 mt-3">
+            <label class="flex items-center gap-2 text-sm font-medium mb-2"><span class="text-brand-purple">${icon('driver','w-4 h-4')}</span> Catatan untuk Driver</label>
+            <input class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" placeholder="Contoh: rumah pagar hijau, titip ke satpam" />
+          </div>
+
+          <h3 class="font-bold mt-5 mb-3">Voucher</h3>
+          <div class="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
+            <div class="flex items-center justify-between p-3">
+              <div class="flex items-center gap-2"><span class="text-brand-purple">${icon('ticket','w-5 h-5')}</span>
+                <div><p class="text-sm font-semibold">HEMAT10 diterapkan</p><p class="text-[11px] text-green-600">Diskon 10% (−Rp 36.700)</p></div></div>
+              <span class="text-xs text-red-400 font-medium">Hapus</span>
+            </div>
+            <div class="flex items-center justify-between p-3">
+              <div class="flex items-center gap-2"><span class="text-brand-purple">${icon('truck','w-5 h-5')}</span>
+                <div><p class="text-sm font-semibold">Pilih voucher ongkir</p><p class="text-[11px] text-gray-400">1 voucher tersedia</p></div></div>
+              <span class="text-xs text-brand-purple font-medium">Pilih ›</span>
+            </div>
+          </div>
+
+          <h3 class="font-bold mt-5 mb-3">Metode Pembayaran</h3>
+          ${payOpt('qris','QRIS (fee 0.7%)',true)}
+          ${payOpt('bank','Virtual Account',false)}
+          ${payOpt('cash','COD (Bayar di tempat)',false)}
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-5">
+          <div class="flex justify-between text-sm"><span class="text-gray-500">Subtotal</span><span>Rp 367.000</span></div>
+          <div class="flex justify-between text-sm mt-1"><span class="text-gray-500">Diskon (HEMAT10)</span><span class="text-green-600">−Rp 36.700</span></div>
+          <div class="flex justify-between text-sm mt-1"><span class="text-gray-500">Ongkos Kirim</span><span>Rp 8.000</span></div>
+          <div class="flex justify-between mt-2 mb-3"><span class="font-bold">Total</span><span class="font-bold text-brand-purple text-lg">Rp 338.300</span></div>
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl">Buat Pesanan</button>
+        </div>
+      </div></div></div>`);
+
+    // 09 PEMBAYARAN QRIS
+    function qrGrid() {
+      let cells = '';
+      for (let i=0;i<64;i++){ const on = (i*7+3)%3===0 || (i%5)===0; cells += `<div class="${on?'bg-gray-900':''}"></div>`; }
+      return `<div class="grid grid-cols-8 gap-0.5 w-44 h-44 mx-auto">${cells}</div>`;
+    }
+    screens.push(`<div><div class="screen-label">11 · Pembayaran QRIS</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Pembayaran</span></div>
+        <div class="px-6 mt-4">
+          <div class="bg-yellow-100 rounded-xl py-3 text-center text-sm font-medium text-yellow-800 flex items-center justify-center gap-2">${icon('clock','w-4 h-4')} Selesaikan dalam 00:59:45</div>
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 mt-4 text-center">
+            <h3 class="font-bold">Scan QRIS</h3>
+            <p class="text-xs text-gray-500 mt-1">Semua e-wallet & m-banking</p>
+            <div class="relative my-6">
+              ${qrGrid()}
+              <img src="${LOGO}" class="w-10 h-10 object-contain bg-white p-1 rounded absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+            </div>
+            <p class="text-xs text-gray-500">Total Pembayaran</p>
+            <p class="text-2xl font-bold text-brand-purple">Rp 375.000</p>
+          </div>
+          <p class="text-center text-sm text-gray-500 mt-6 flex items-center justify-center gap-2">${icon('refresh','w-4 h-4')} Menunggu pembayaran...</p>
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl mt-4">Cek Status Pembayaran</button>
+          <p class="text-center text-sm text-brand-purple mt-4">Simpan QR / Bagikan</p>
+        </div>
+      </div></div></div>`);
+
+    // 10 DETAIL PESANAN (Timeline)
+    function step(label, time, done, last) {
+      return `<div class="flex gap-3">
+        <div class="flex flex-col items-center">
+          <div class="w-5 h-5 rounded-full flex items-center justify-center ${done?'bg-brand-purple text-white':'border-2 border-gray-300 bg-white'}">${done?icon('check','w-3 h-3'):''}</div>
+          ${last?'':`<div class="w-0.5 flex-1 ${done?'bg-brand-purple':'bg-gray-200'}" style="min-height:32px"></div>`}
+        </div>
+        <div class="pb-4"><p class="text-sm ${done?'font-semibold':'text-gray-500'}">${label}</p>
+          <p class="text-xs text-gray-500">${time}</p></div></div>`;
+    }
+    screens.push(`<div><div class="screen-label">13 · Detail Pesanan</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50 pb-24">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Detail Pesanan</span></div>
+        <div class="px-6 mt-4">
+          <div class="bg-white rounded-2xl border border-gray-200 p-4 flex justify-between items-center">
+            <div><p class="text-xs text-gray-500">No. Pesanan</p><p class="font-semibold text-sm">INV-MOA-20250826-001</p></div>
+            <span class="bg-green-100 text-green-600 text-xs font-semibold px-3 py-1.5 rounded-full">Dikirim</span>
+          </div>
+          <h3 class="font-bold mt-5 mb-3">Status Pengiriman</h3>
+          <div class="bg-white rounded-2xl border border-gray-200 p-4">
+            ${step('Pesanan Dibuat','26 Agu, 10:00',true,false)}
+            ${step('Pembayaran Diterima','26 Agu, 10:05',true,false)}
+            ${step('Sedang Diproses','26 Agu, 10:30',true,false)}
+            ${step('Dalam Pengiriman','26 Agu, 11:00',true,false)}
+            ${step('Selesai','Menunggu',false,true)}
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-200 p-4 mt-4">
+            <p class="text-sm font-semibold">3 Produk</p>
+            <p class="text-xs text-gray-500 mt-1">Minyak Goreng ×12, Beras ×2, Gula ×3</p>
+            <p class="font-bold text-brand-purple mt-2">Total: Rp 375.000</p>
+          </div>
+          <button class="w-full bg-brand-purple text-white font-semibold py-3.5 rounded-xl mt-5 flex items-center justify-center gap-2">${icon('truck','w-5 h-5')} Lacak Pengiriman</button>
+        </div>
+      </div></div></div>`);
+
+    // 11 PROFIL
+    function menuItem(ic, label) {
+      return `<div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3"><span class="text-brand-purple">${icon(ic,'w-5 h-5')}</span><span class="text-sm font-medium">${label}</span></div>
+        <span class="text-gray-400">${icon('chevronRight','w-5 h-5')}</span></div>`;
+    }
+    screens.push(`<div><div class="screen-label">14 · Profil</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50">
+        <div class="bg-brand-purple pb-8 rounded-b-3xl">
+          ${statusBar(true)}
+          <p class="text-white font-bold px-6 pt-3">Profil</p>
+          <div class="flex items-center gap-4 px-6 mt-4">
+            <div class="w-[72px] h-[72px] rounded-full bg-white flex items-center justify-center text-brand-purple">${icon('user','w-9 h-9')}</div>
+            <div><p class="text-white font-bold text-lg">Ahmad Fauzi</p><p class="text-purple-200 text-sm">+62 812-3456-7890</p></div>
+          </div>
+        </div>
+        <div class="px-6 mt-6">
+          ${menuItem('edit','Edit Profil')}
+          ${menuItem('pin','Kelola Alamat')}
+          ${menuItem('box','Pesanan Saya')}
+          ${menuItem('lock','Ubah Password')}
+          ${menuItem('bell','Notifikasi')}
+          ${menuItem('help','Bantuan')}
+          <button class="w-full bg-red-100 text-red-500 font-semibold py-3.5 rounded-xl mt-2 flex items-center justify-center gap-2">${icon('logout','w-5 h-5')} Keluar</button>
+        </div>
+      </div></div></div>`);
+
+    // 12 LISTING PRODUK (Katalog per kategori)
+    function listProdCard(name, price, tier) {
+      return `<div class="bg-white rounded-2xl border border-gray-200 p-2.5">
+        <div class="bg-brand-purple-light rounded-xl h-24 flex items-center justify-center text-brand-purple relative">
+          ${icon('box','w-10 h-10')}
+          <span class="absolute top-1.5 left-1.5 bg-brand-yellow text-[9px] font-bold px-1.5 py-0.5 rounded">${tier}</span>
+        </div>
+        <p class="text-xs font-medium mt-2 leading-tight">${name}</p>
+        <p class="font-bold text-brand-purple text-sm mt-1">${price}</p>
+        <button class="w-full mt-2 border border-brand-purple text-brand-purple text-xs font-semibold py-1.5 rounded-lg flex items-center justify-center gap-1">${icon('plus','w-3.5 h-3.5')} Keranjang</button>
+      </div>`;
+    }
+    screens.push(`<div><div class="screen-label">06 · Listing Produk</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50 pb-20">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Sembako</span>
+          <span class="ml-auto text-gray-700">${icon('cart','w-6 h-6')}</span></div>
+        <div class="px-6 mt-3">
+          <div class="bg-white rounded-xl px-4 py-2.5 text-sm text-gray-400 flex items-center gap-2 border border-gray-200">${icon('search','w-4 h-4')} Cari di Sembako...</div>
+          <div class="flex gap-2 mt-3">
+            <button class="flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium">${icon('filter','w-4 h-4')} Filter</button>
+            <button class="flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium">${icon('sort','w-4 h-4')} Urutkan</button>
+            <span class="ml-auto text-xs text-gray-400 self-center">48 produk</span>
+          </div>
+          <div class="flex gap-2 mt-3 overflow-hidden">
+            ${['Semua','Beras','Minyak','Gula','Tepung'].map((c,i)=>`<span class="text-xs px-3 py-1.5 rounded-full whitespace-nowrap ${i===0?'bg-brand-purple text-white':'bg-white border border-gray-200 text-gray-600'}">${c}</span>`).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            ${listProdCard('Minyak Goreng Bimoli 1L','Rp 18.000','Grosir')}
+            ${listProdCard('Beras Premium 5kg','Rp 62.000','Ecer')}
+            ${listProdCard('Gula Pasir 1kg','Rp 15.000','Ecer')}
+            ${listProdCard('Tepung Terigu 1kg','Rp 12.000','Grosir')}
+            ${listProdCard('Beras Medium 10kg','Rp 110.000','Grosir')}
+            ${listProdCard('Minyak Goreng 2L','Rp 34.000','Ecer')}
+          </div>
+        </div>
+        ${bottomNav(1)}
+      </div></div></div>`);
+
+    // 13 LIST PESANAN (sebelum detail)
+    function orderCard(no, date, status, statusColor, items, total) {
+      return `<div class="bg-white rounded-2xl border border-gray-200 p-4 mb-3">
+        <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+          <div><p class="text-xs text-gray-400">${date}</p><p class="text-sm font-semibold">${no}</p></div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${statusColor}22;color:${statusColor}">${status}</span>
+        </div>
+        <div class="flex items-center gap-3 py-3">
+          <div class="w-12 h-12 rounded-lg bg-brand-purple-light flex items-center justify-center text-brand-purple shrink-0">${icon('box','w-6 h-6')}</div>
+          <div class="flex-1"><p class="text-sm">${items}</p></div>
+        </div>
+        <div class="flex justify-between items-center pt-2 border-t border-gray-100">
+          <span class="text-xs text-gray-400">Total</span>
+          <span class="font-bold text-brand-purple">${total}</span>
+        </div>
+      </div>`;
+    }
+    screens.push(`<div><div class="screen-label">12 · List Pesanan</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50 pb-20">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Pesanan Saya</span></div>
+        <div class="flex gap-2 px-6 mt-4 overflow-hidden">
+          ${['Semua','Belum Bayar','Diproses','Dikirim','Selesai'].map((t,i)=>`<span class="text-xs px-3 py-1.5 rounded-full whitespace-nowrap ${i===0?'bg-brand-purple text-white':'bg-white border border-gray-200 text-gray-600'}">${t}</span>`).join('')}
+        </div>
+        <div class="px-6 mt-4">
+          ${orderCard('INV-MOA-20250826-001','26 Agu 2025','Dikirim','#3B82F6','Minyak Goreng ×12, Beras ×2, +1 lainnya','Rp 375.000')}
+          ${orderCard('INV-MOA-20250825-014','25 Agu 2025','Selesai','#22C55E','Gula ×3, Teh Kotak ×6','Rp 72.000')}
+          ${orderCard('INV-MOA-20250824-008','24 Agu 2025','Belum Bayar','#EF4444','Sabun Mandi ×5','Rp 17.500')}
+        </div>
+        ${bottomNav(3)}
+      </div></div></div>`);
+
+    // 14 VOUCHER (list + apply + aturan)
+    function voucherCard(code, title, desc, expiry, type, disabled) {
+      const border = disabled ? 'border-gray-200 opacity-60' : 'border-brand-purple';
+      return `<div class="bg-white rounded-2xl border ${border} overflow-hidden mb-3 flex">
+        <div class="w-16 shrink-0 flex flex-col items-center justify-center ${disabled?'bg-gray-100 text-gray-400':'bg-brand-purple-light text-brand-purple'}">
+          ${icon(type==='ongkir'?'truck':'percent','w-7 h-7')}
+        </div>
+        <div class="flex-1 p-3">
+          <div class="flex justify-between items-start">
+            <p class="text-sm font-bold">${title}</p>
+            <button class="text-xs font-semibold px-3 py-1 rounded-lg ${disabled?'bg-gray-100 text-gray-400':'bg-brand-purple text-white'}">${disabled?'N/A':'Pakai'}</button>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-0.5">${desc}</p>
+          <div class="flex items-center gap-1 mt-2 text-[10px] text-gray-400">${icon('calendar','w-3 h-3')} Berlaku s/d ${expiry}</div>
+          <div class="mt-1.5 inline-block bg-gray-100 text-gray-500 text-[10px] font-mono px-2 py-0.5 rounded">${code}</div>
+        </div>
+      </div>`;
+    }
+    screens.push(`<div><div class="screen-label">10 · Voucher & Apply</div>
+      <div class="phone"><div class="notch"></div>
+      <div class="phone-scroll bg-gray-50 pb-6">
+        ${statusBar(false)}
+        <div class="flex items-center px-6 pt-3 relative text-gray-700">
+          ${icon('back','w-6 h-6')}<span class="font-bold text-gray-900 absolute left-1/2 -translate-x-1/2">Voucher Saya</span></div>
+        <div class="px-6 mt-4">
+          <div class="flex gap-2">
+            <input class="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white" placeholder="Masukkan kode voucher" />
+            <button class="bg-brand-purple text-white text-sm font-semibold px-5 rounded-xl">Pakai</button>
+          </div>
+          <div class="bg-brand-purple-light rounded-xl p-3 mt-4 text-[11px] text-brand-purple-dark">
+            <p class="font-semibold flex items-center gap-1.5">${icon('help','w-4 h-4')} Aturan Voucher</p>
+            <ul class="mt-1.5 space-y-1 list-disc list-inside">
+              <li>Maks. <b>1 voucher diskon</b> + <b>1 voucher ongkir</b> per pesanan</li>
+              <li>Sesama voucher diskon <b>tidak bisa</b> digabung</li>
+              <li>Berlaku hanya dalam <b>masa aktif</b> voucher</li>
+              <li>Tunduk pada <b>minimum belanja</b> & kuota</li>
+            </ul>
+          </div>
+          <p class="text-sm font-bold mt-5 mb-2">Diskon Produk</p>
+          ${voucherCard('HEMAT10','Diskon 10%','Min. belanja Rp 50.000 · maks Rp 40.000','30 Sep 2025','diskon',false)}
+          ${voucherCard('GROSIR15','Diskon 15% Grosir','Khusus pembelian grosir · min Rp 200.000','15 Sep 2025','diskon',false)}
+          <p class="text-sm font-bold mt-4 mb-2">Voucher Ongkir</p>
+          ${voucherCard('GRATISONGKIR','Gratis Ongkir','Maks potongan Rp 15.000 · min Rp 75.000','30 Sep 2025','ongkir',false)}
+          <p class="text-sm font-bold mt-4 mb-2">Tidak Berlaku</p>
+          ${voucherCard('NEWUSER','Diskon Rp 20.000','Hanya untuk pengguna baru','Kadaluarsa 20 Agu 2025','diskon',true)}
+        </div>
+      </div></div></div>`);
+
+    // Urutkan screen berdasarkan nomor pada label (mengikuti flow pemakaian)
+    screens.sort((a, b) => {
+      const na = parseInt((a.match(/screen-label">(\d+)/) || [])[1] || '0', 10);
+      const nb = parseInt((b.match(/screen-label">(\d+)/) || [])[1] || '0', 10);
+      return na - nb;
+    });
+    document.getElementById('screens').innerHTML = screens.join('');
+  </script>
+</body>
+</html>

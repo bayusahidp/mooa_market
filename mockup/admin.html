@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOOA MARKET - Admin Panel Mockup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { brand: { purple:'#4B4398','purple-dark':'#38316E','purple-light':'#EDECF5', yellow:'#F8B800' } },
+        fontFamily: { sans:['Inter','system-ui','sans-serif'] },
+      } },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="icons.js"></script>
+  <style>
+    body { font-family:'Inter',sans-serif; background:#E9EAF0; }
+    .board {
+      width: 1280px; background:#F9FAFB; border-radius:16px; overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,0.15); margin-bottom:56px;
+    }
+    .board-label { text-align:center; font-weight:600; color:#4B4398; margin-bottom:12px; font-size:15px; }
+    .browser-bar { background:#e5e7eb; padding:10px 16px; display:flex; align-items:center; gap:8px; }
+    .dot { width:12px; height:12px; border-radius:50%; }
+  </style>
+</head>
+<body class="p-8">
+  <header class="max-w-5xl mx-auto mb-10 text-center">
+    <h1 class="text-3xl font-bold text-brand-purple">MOOA MARKET · Admin Panel</h1>
+    <p class="text-gray-500 mt-1">Web Admin Mockup · Desktop 1280px · Minimarket Online Kab. Bone</p>
+  </header>
+
+  <div class="flex flex-col items-center" id="boards"></div>
+
+  <script>
+    const LOGO = "../img/mooa-logo-transparent.png";
+
+    function browserBar(url) {
+      return `<div class="browser-bar">
+        <span class="dot bg-red-400"></span><span class="dot bg-yellow-400"></span><span class="dot bg-green-400"></span>
+        <div class="ml-3 bg-white rounded-md px-3 py-1 text-xs text-gray-500 flex-1 max-w-md flex items-center gap-1.5">
+          ${icon('lock','w-3 h-3')} admin.moamarket.id${url}</div>
+      </div>`;
+    }
+
+    function sidebar(active) {
+      const menu = [
+        ['dashboard','Dashboard'],['box','Produk'],['tag','Kategori'],['cart','Pesanan'],
+        ['users','Pelanggan'],['truck','Pengiriman'],['card','Pembayaran'],['chart','Laporan'],
+        ['gift','Promosi'],['settings','Pengaturan']
+      ];
+      return `<aside class="w-60 bg-brand-purple text-white flex flex-col shrink-0" style="min-height:760px">
+        <div class="flex items-center gap-3 px-5 py-5 border-b border-white/10">
+          <img src="${LOGO}" class="w-9 h-9 object-contain bg-white rounded-lg p-1" />
+          <span class="font-bold">MOOA MARKET</span>
+        </div>
+        <nav class="flex-1 py-4">
+          ${menu.map(m=>`<div class="flex items-center gap-3 px-5 py-2.5 text-sm ${m[1]===active?'bg-white/15 border-r-4 border-brand-yellow font-semibold':'text-purple-200'}">
+            ${icon(m[0],'w-5 h-5')}${m[1]}</div>`).join('')}
+        </nav>
+        <div class="px-5 py-4 border-t border-white/10 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">${icon('user','w-5 h-5')}</div>
+          <div class="text-xs"><p class="font-semibold">Admin MOOA</p><p class="text-purple-200">Owner</p></div>
+        </div>
+      </aside>`;
+    }
+
+    function topbar(title) {
+      return `<div class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+        <h2 class="text-xl font-bold">${title}</h2>
+        <div class="flex items-center gap-4">
+          <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm text-gray-400 w-64 flex items-center gap-2">${icon('search','w-4 h-4')} Cari...</div>
+          <span class="text-gray-500">${icon('bell','w-5 h-5')}</span>
+        </div>
+      </div>`;
+    }
+
+    const boards = [];
+
+    // ===== DASHBOARD =====
+    function statCard(label, value, sub, color) {
+      return `<div class="bg-white rounded-2xl border border-gray-200 p-5">
+        <p class="text-sm text-gray-500">${label}</p>
+        <p class="text-2xl font-bold mt-1" style="color:${color}">${value}</p>
+        <p class="text-xs text-gray-400 mt-1">${sub}</p></div>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">1 · Dashboard</div>
+      <div class="board">${browserBar('/dashboard')}
+      <div class="flex">${sidebar('Dashboard')}
+        <main class="flex-1">${topbar('Dashboard')}
+          <div class="p-8">
+            <div class="grid grid-cols-4 gap-5">
+              ${statCard('Pesanan Baru','12','Hari ini','#4B4398')}
+              ${statCard('Perlu Diproses','5','Menunggu','#F8B800')}
+              ${statCard('Dalam Pengiriman','3','Aktif','#3B82F6')}
+              ${statCard('Pendapatan','Rp 2.5jt','Hari ini','#22C55E')}
+            </div>
+            <div class="grid grid-cols-3 gap-5 mt-6">
+              <div class="col-span-2 bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-4">Grafik Penjualan (7 hari)</h3>
+                <div class="flex items-end gap-3 h-48">
+                  ${[60,80,45,90,70,100,85].map((h,i)=>`<div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full rounded-t-lg bg-brand-purple" style="height:${h}%"></div>
+                    <span class="text-[10px] text-gray-400">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'][i]}</span></div>`).join('')}
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-4">Produk Terlaris</h3>
+                ${[['Minyak Goreng 1L','142 terjual'],['Beras 5kg','98 terjual'],['Gula Pasir 1kg','87 terjual'],['Telur 1kg','76 terjual']].map((p,i)=>`
+                  <div class="flex items-center gap-3 py-2 border-b border-gray-100 last:border-0">
+                    <span class="w-6 h-6 rounded-full bg-brand-purple-light text-brand-purple text-xs flex items-center justify-center font-bold">${i+1}</span>
+                    <div class="flex-1"><p class="text-sm font-medium">${p[0]}</p><p class="text-xs text-gray-400">${p[1]}</p></div></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== MANAJEMEN PESANAN =====
+    function orderRow(no, cust, total, status, color) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4 text-sm font-medium">${no}</td>
+        <td class="py-3 px-4 text-sm">${cust}</td>
+        <td class="py-3 px-4 text-sm font-semibold">${total}</td>
+        <td class="py-3 px-4"><span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${color}22;color:${color}">${status}</span></td>
+        <td class="py-3 px-4"><button class="text-xs text-brand-purple font-semibold">Detail</button></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">2 · Manajemen Pesanan</div>
+      <div class="board">${browserBar('/orders')}
+      <div class="flex">${sidebar('Pesanan')}
+        <main class="flex-1">${topbar('Manajemen Pesanan')}
+          <div class="p-8">
+            <div class="flex gap-2 mb-5">
+              ${['Semua','Belum Bayar','Diproses','Dikirim','Selesai'].map((t,i)=>`
+                <button class="px-4 py-2 rounded-lg text-sm ${i===0?'bg-brand-purple text-white':'bg-white border border-gray-200 text-gray-600'}">${t}</button>`).join('')}
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">No. Pesanan</th><th class="py-3 px-4">Pelanggan</th>
+                  <th class="py-3 px-4">Total</th><th class="py-3 px-4">Status</th><th class="py-3 px-4">Aksi</th></tr></thead>
+                <tbody>
+                  ${orderRow('INV-20250826-001','Ahmad Fauzi','Rp 375.000','Diproses','#F8B800')}
+                  ${orderRow('INV-20250826-002','Siti Nurhaliza','Rp 128.000','Dikirim','#3B82F6')}
+                  ${orderRow('INV-20250826-003','Budi Santoso','Rp 540.000','Belum Bayar','#EF4444')}
+                  ${orderRow('INV-20250826-004','Dewi Lestari','Rp 89.000','Selesai','#22C55E')}
+                  ${orderRow('INV-20250826-005','Rudi Hartono','Rp 215.000','Diproses','#F8B800')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== MANAJEMEN PRODUK =====
+    function prodRow(name, cat, stock, price) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4"><div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-brand-purple-light flex items-center justify-center text-brand-purple">${icon('box','w-5 h-5')}</div>
+          <span class="text-sm font-medium">${name}</span></div></td>
+        <td class="py-3 px-4 text-sm text-gray-500">${cat}</td>
+        <td class="py-3 px-4 text-sm">${stock}</td>
+        <td class="py-3 px-4 text-sm font-semibold">${price}</td>
+        <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="text-brand-purple">${icon('edit','w-4 h-4')}</span><span class="text-red-400">${icon('trash','w-4 h-4')}</span></div></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">3 · Manajemen Produk</div>
+      <div class="board">${browserBar('/products')}
+      <div class="flex">${sidebar('Produk')}
+        <main class="flex-1">${topbar('Manajemen Produk')}
+          <div class="p-8">
+            <div class="flex justify-between mb-5">
+              <div class="flex gap-2">
+                <div class="bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm text-gray-400 w-64 flex items-center gap-2">${icon('search','w-4 h-4')} Cari produk...</div>
+                <select class="bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm text-gray-600"><option>Semua Kategori</option></select>
+              </div>
+              <button class="bg-brand-purple text-white text-sm font-semibold px-4 py-2 rounded-lg">+ Tambah Produk</button>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">Produk</th><th class="py-3 px-4">Kategori</th>
+                  <th class="py-3 px-4">Stok</th><th class="py-3 px-4">Harga Ecer</th><th class="py-3 px-4">Aksi</th></tr></thead>
+                <tbody>
+                  ${prodRow('Minyak Goreng Bimoli 1L','Sembako','120 pcs','Rp 18.000')}
+                  ${prodRow('Beras Premium 5kg','Sembako','45 pcs','Rp 62.000')}
+                  ${prodRow('Gula Pasir 1kg','Sembako','200 pcs','Rp 15.000')}
+                  ${prodRow('Teh Kotak 250ml','Minuman','340 pcs','Rp 4.500')}
+                  ${prodRow('Sabun Mandi','Perawatan','88 pcs','Rp 3.500')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== FORM TAMBAH PRODUK =====
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">4 · Form Tambah Produk (Harga Bertingkat)</div>
+      <div class="board">${browserBar('/products/new')}
+      <div class="flex">${sidebar('Produk')}
+        <main class="flex-1">${topbar('Tambah Produk')}
+          <div class="p-8">
+            <div class="grid grid-cols-3 gap-6">
+              <div class="col-span-2 bg-white rounded-2xl border border-gray-200 p-6">
+                <label class="block text-sm font-medium mb-2">Nama Produk</label>
+                <input class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm mb-4" placeholder="Contoh: Minyak Goreng Bimoli 1L" />
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                  <div><label class="block text-sm font-medium mb-2">Kategori</label>
+                    <select class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm"><option>Sembako</option></select></div>
+                  <div><label class="block text-sm font-medium mb-2">Stok Awal</label>
+                    <input class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm" placeholder="0" /></div>
+                </div>
+                <label class="block text-sm font-medium mb-2">Deskripsi</label>
+                <textarea class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm h-24 mb-4" placeholder="Deskripsi produk..."></textarea>
+                <label class="block text-sm font-medium mb-2">Harga Bertingkat</label>
+                <table class="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+                  <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500">
+                    <th class="py-2 px-3">Tipe</th><th class="py-2 px-3">Min Qty</th><th class="py-2 px-3">Harga</th><th class="py-2 px-3">Unit</th></tr></thead>
+                  <tbody>
+                    <tr class="border-t border-gray-100"><td class="py-2 px-3">Ecer</td><td class="py-2 px-3">1</td><td class="py-2 px-3">18000</td><td class="py-2 px-3">pcs</td></tr>
+                    <tr class="border-t border-gray-100"><td class="py-2 px-3">Grosir</td><td class="py-2 px-3">12</td><td class="py-2 px-3">16500</td><td class="py-2 px-3">pcs</td></tr>
+                  </tbody>
+                </table>
+                <button class="text-brand-purple text-sm font-semibold mt-3">+ Tambah tingkat harga</button>
+              </div>
+              <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <label class="block text-sm font-medium mb-2">Gambar Produk</label>
+                <div class="border-2 border-dashed border-gray-300 rounded-xl h-48 flex flex-col items-center justify-center text-gray-400">
+                  ${icon('image','w-10 h-10')}<span class="text-xs mt-2">Klik / drag gambar</span></div>
+                <button class="w-full bg-brand-purple text-white font-semibold py-3 rounded-xl mt-6">Simpan Produk</button>
+                <button class="w-full border border-gray-200 text-gray-600 font-semibold py-3 rounded-xl mt-3">Batal</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== ZONA PENGIRIMAN =====
+    function zoneRow(zone, dist, tarif) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4 text-sm font-medium">${zone}</td>
+        <td class="py-3 px-4 text-sm text-gray-500">${dist}</td>
+        <td class="py-3 px-4 text-sm font-semibold text-brand-purple">${tarif}</td>
+        <td class="py-3 px-4"><span class="text-brand-purple">${icon('edit','w-4 h-4')}</span></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">5 · Pengiriman (Zona & Tarif Ongkir)</div>
+      <div class="board">${browserBar('/delivery')}
+      <div class="flex">${sidebar('Pengiriman')}
+        <main class="flex-1">${topbar('Pengaturan Pengiriman')}
+          <div class="p-8 grid grid-cols-3 gap-6">
+            <div class="col-span-2 bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <div class="flex justify-between items-center px-4 py-4 border-b border-gray-100">
+                <h3 class="font-bold">Zona Tarif Ongkir</h3>
+                <button class="bg-brand-purple text-white text-xs font-semibold px-3 py-1.5 rounded-lg">+ Tambah Zona</button>
+              </div>
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">Zona</th><th class="py-3 px-4">Jarak</th><th class="py-3 px-4">Tarif</th><th class="py-3 px-4">Aksi</th></tr></thead>
+                <tbody>
+                  ${zoneRow('Zona 1','0 - 3 km','Rp 5.000')}
+                  ${zoneRow('Zona 2','3 - 6 km','Rp 8.000')}
+                  ${zoneRow('Zona 3','6 - 10 km','Rp 12.000')}
+                  ${zoneRow('Zona 4','10 - 15 km','Rp 18.000')}
+                  ${zoneRow('Zona 5','> 15 km','Rp 25.000')}
+                </tbody>
+              </table>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 p-5">
+              <h3 class="font-bold mb-3">Lokasi Toko</h3>
+              <div class="bg-brand-purple-light rounded-xl h-40 flex items-center justify-center text-brand-purple">${icon('map','w-12 h-12')}</div>
+              <p class="text-sm mt-3 font-medium">Watampone, Kab. Bone</p>
+              <p class="text-xs text-gray-500 mt-1">Lat: -4.5386, Lng: 120.3287</p>
+              <p class="text-xs text-gray-400 mt-3">Faktor koreksi jalan: ×1.4</p>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== KATEGORI =====
+    function catRow(name, count, sub) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4"><div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-brand-purple-light flex items-center justify-center text-brand-purple">${icon('tag','w-5 h-5')}</div>
+          <span class="text-sm font-medium">${name}</span></div></td>
+        <td class="py-3 px-4 text-sm text-gray-500">${sub}</td>
+        <td class="py-3 px-4 text-sm">${count} produk</td>
+        <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="text-brand-purple">${icon('edit','w-4 h-4')}</span><span class="text-red-400">${icon('trash','w-4 h-4')}</span></div></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">6 · Manajemen Kategori</div>
+      <div class="board">${browserBar('/categories')}
+      <div class="flex">${sidebar('Kategori')}
+        <main class="flex-1">${topbar('Manajemen Kategori')}
+          <div class="p-8">
+            <div class="flex justify-end mb-5">
+              <button class="bg-brand-purple text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2">${icon('plus','w-4 h-4')} Tambah Kategori</button>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">Kategori</th><th class="py-3 px-4">Induk</th><th class="py-3 px-4">Jumlah</th><th class="py-3 px-4">Aksi</th></tr></thead>
+                <tbody>
+                  ${catRow('Sembako','48','—')}
+                  ${catRow('Minuman','32','—')}
+                  ${catRow('Perawatan','27','—')}
+                  ${catRow('Snack','54','—')}
+                  ${catRow('Beras','12','Sembako')}
+                  ${catRow('Minyak Goreng','8','Sembako')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== DETAIL PESANAN (Admin) =====
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">7 · Detail Pesanan (Admin)</div>
+      <div class="board">${browserBar('/orders/INV-20250826-001')}
+      <div class="flex">${sidebar('Pesanan')}
+        <main class="flex-1">${topbar('Detail Pesanan')}
+          <div class="p-8 grid grid-cols-3 gap-6">
+            <div class="col-span-2 space-y-6">
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+                  <div><p class="text-xs text-gray-400">No. Pesanan</p><p class="font-bold">INV-MOA-20250826-001</p></div>
+                  <span class="text-xs font-semibold px-3 py-1.5 rounded-full" style="background:#F8B80022;color:#B8860B">Diproses</span>
+                </div>
+                <table class="w-full mt-4 text-sm">
+                  <thead><tr class="text-left text-xs text-gray-400"><th class="pb-2">Produk</th><th class="pb-2">Tipe</th><th class="pb-2">Qty</th><th class="pb-2 text-right">Subtotal</th></tr></thead>
+                  <tbody>
+                    <tr class="border-t border-gray-100"><td class="py-2">Minyak Goreng 1L</td><td>Grosir</td><td>12</td><td class="text-right">Rp 198.000</td></tr>
+                    <tr class="border-t border-gray-100"><td class="py-2">Beras Premium 5kg</td><td>Ecer</td><td>2</td><td class="text-right">Rp 124.000</td></tr>
+                    <tr class="border-t border-gray-100"><td class="py-2">Gula Pasir 1kg</td><td>Ecer</td><td>3</td><td class="text-right">Rp 45.000</td></tr>
+                  </tbody>
+                </table>
+                <div class="mt-4 pt-4 border-t border-gray-100 text-sm space-y-1">
+                  <div class="flex justify-between text-gray-500"><span>Subtotal</span><span>Rp 367.000</span></div>
+                  <div class="flex justify-between text-gray-500"><span>Ongkir (Zona 2)</span><span>Rp 8.000</span></div>
+                  <div class="flex justify-between font-bold text-base mt-1"><span>Total</span><span class="text-brand-purple">Rp 375.000</span></div>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-3">Ubah Status & Kurir</h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <select class="border border-gray-200 rounded-lg px-4 py-2.5 text-sm"><option>Diproses</option><option>Dikirim</option><option>Selesai</option></select>
+                  <select class="border border-gray-200 rounded-lg px-4 py-2.5 text-sm"><option>Pilih Kurir</option><option>Kurir A</option><option>Kurir B</option></select>
+                </div>
+                <button class="bg-brand-purple text-white text-sm font-semibold px-5 py-2.5 rounded-lg mt-4">Simpan Perubahan</button>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-3 flex items-center gap-2 text-brand-purple">${icon('user','w-5 h-5')}<span class="text-gray-900">Pelanggan</span></h3>
+                <p class="text-sm font-medium">Ahmad Fauzi</p>
+                <p class="text-xs text-gray-500">+62 812-3456-7890</p>
+                <div class="mt-3 pt-3 border-t border-gray-100">
+                  <p class="text-xs font-semibold flex items-center gap-1.5 text-brand-purple">${icon('pin','w-4 h-4')}<span class="text-gray-900">Alamat</span></p>
+                  <p class="text-xs text-gray-500 mt-1">Jl. Ahmad Yani No.12, Watampone, Bone</p>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-100">
+                  <p class="text-xs font-semibold flex items-center gap-1.5 text-brand-purple">${icon('note','w-4 h-4')}<span class="text-gray-900">Catatan Driver</span></p>
+                  <p class="text-xs text-gray-500 mt-1">Rumah pagar hijau, titip ke satpam</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-3 flex items-center gap-2 text-brand-purple">${icon('card','w-5 h-5')}<span class="text-gray-900">Pembayaran</span></h3>
+                <p class="text-sm">QRIS · <span class="text-green-600 font-semibold">Lunas</span></p>
+                <p class="text-xs text-gray-500 mt-1">26 Agu 2025, 10:05</p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== PELANGGAN =====
+    function custRow(name, phone, orders, spent) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4"><div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-purple-light flex items-center justify-center text-brand-purple">${icon('user','w-5 h-5')}</div>
+          <span class="text-sm font-medium">${name}</span></div></td>
+        <td class="py-3 px-4 text-sm text-gray-500">${phone}</td>
+        <td class="py-3 px-4 text-sm">${orders} pesanan</td>
+        <td class="py-3 px-4 text-sm font-semibold">${spent}</td>
+        <td class="py-3 px-4"><button class="text-xs text-brand-purple font-semibold">Detail</button></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">8 · Manajemen Pelanggan</div>
+      <div class="board">${browserBar('/customers')}
+      <div class="flex">${sidebar('Pelanggan')}
+        <main class="flex-1">${topbar('Manajemen Pelanggan')}
+          <div class="p-8">
+            <div class="grid grid-cols-3 gap-5 mb-6">
+              ${statCard('Total Pelanggan','1.248','+32 bulan ini','#4B4398')}
+              ${statCard('Pelanggan Aktif','890','30 hari terakhir','#22C55E')}
+              ${statCard('Pelanggan Baru','32','Bulan ini','#F8B800')}
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">Nama</th><th class="py-3 px-4">No. HP</th><th class="py-3 px-4">Total Pesanan</th><th class="py-3 px-4">Total Belanja</th><th class="py-3 px-4">Aksi</th></tr></thead>
+                <tbody>
+                  ${custRow('Ahmad Fauzi','+62 812-3456-7890','24','Rp 4.520.000')}
+                  ${custRow('Siti Nurhaliza','+62 813-1111-2222','18','Rp 2.890.000')}
+                  ${custRow('Budi Santoso','+62 878-9999-0000','9','Rp 1.340.000')}
+                  ${custRow('Dewi Lestari','+62 856-7777-8888','31','Rp 6.210.000')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== PEMBAYARAN (Rekonsiliasi) =====
+    function payRow(no, method, amount, fee, status, color) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4 text-sm font-medium">${no}</td>
+        <td class="py-3 px-4 text-sm">${method}</td>
+        <td class="py-3 px-4 text-sm font-semibold">${amount}</td>
+        <td class="py-3 px-4 text-sm text-gray-500">${fee}</td>
+        <td class="py-3 px-4"><span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${color}22;color:${color}">${status}</span></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">9 · Pembayaran & Rekonsiliasi</div>
+      <div class="board">${browserBar('/payments')}
+      <div class="flex">${sidebar('Pembayaran')}
+        <main class="flex-1">${topbar('Pembayaran')}
+          <div class="p-8">
+            <div class="grid grid-cols-4 gap-5 mb-6">
+              ${statCard('Diterima Hari Ini','Rp 2.5jt','18 transaksi','#22C55E')}
+              ${statCard('Menunggu Bayar','Rp 540rb','3 transaksi','#F8B800')}
+              ${statCard('Total Fee Gateway','Rp 71rb','Hari ini','#EF4444')}
+              ${statCard('QRIS','65%','Metode terpopuler','#4B4398')}
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">No. Pesanan</th><th class="py-3 px-4">Metode</th><th class="py-3 px-4">Jumlah</th><th class="py-3 px-4">Fee</th><th class="py-3 px-4">Status</th></tr></thead>
+                <tbody>
+                  ${payRow('INV-20250826-001','QRIS','Rp 375.000','Rp 2.625','Lunas','#22C55E')}
+                  ${payRow('INV-20250826-002','BRI VA','Rp 128.000','Rp 1.500','Lunas','#22C55E')}
+                  ${payRow('INV-20250826-003','QRIS','Rp 540.000','Rp 3.780','Pending','#F8B800')}
+                  ${payRow('INV-20250826-004','COD','Rp 89.000','Rp 0','Lunas','#22C55E')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== LAPORAN =====
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">10 · Laporan Penjualan</div>
+      <div class="board">${browserBar('/reports')}
+      <div class="flex">${sidebar('Laporan')}
+        <main class="flex-1">${topbar('Laporan Penjualan')}
+          <div class="p-8">
+            <div class="flex gap-2 mb-6">
+              ${['Hari Ini','Minggu Ini','Bulan Ini','Custom'].map((t,i)=>`<button class="px-4 py-2 rounded-lg text-sm ${i===2?'bg-brand-purple text-white':'bg-white border border-gray-200 text-gray-600'}">${t}</button>`).join('')}
+              <button class="ml-auto flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm">${icon('chart','w-4 h-4')} Export</button>
+            </div>
+            <div class="grid grid-cols-4 gap-5">
+              ${statCard('Total Penjualan','Rp 68.4jt','Agustus 2025','#4B4398')}
+              ${statCard('Jumlah Pesanan','912','Bulan ini','#3B82F6')}
+              ${statCard('Rata-rata Order','Rp 75rb','Per transaksi','#F8B800')}
+              ${statCard('Pertumbuhan','+18%','vs bulan lalu','#22C55E')}
+            </div>
+            <div class="grid grid-cols-3 gap-6 mt-6">
+              <div class="col-span-2 bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-4">Tren Penjualan Bulanan</h3>
+                <div class="flex items-end gap-2 h-52">
+                  ${[45,55,50,65,60,75,70,85,80,95,88,100].map((h,i)=>`<div class="flex-1 flex flex-col items-center gap-1">
+                    <div class="w-full rounded-t bg-brand-purple" style="height:${h}%"></div>
+                    <span class="text-[9px] text-gray-400">${['J','F','M','A','M','J','J','A','S','O','N','D'][i]}</span></div>`).join('')}
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-gray-200 p-5">
+                <h3 class="font-bold mb-4">Penjualan per Kategori</h3>
+                ${[['Sembako','42%','#4B4398'],['Minuman','24%','#F8B800'],['Snack','20%','#3B82F6'],['Perawatan','14%','#22C55E']].map(c=>`
+                  <div class="mb-3"><div class="flex justify-between text-xs mb-1"><span>${c[0]}</span><span class="font-semibold">${c[1]}</span></div>
+                    <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 rounded-full" style="width:${c[1]};background:${c[2]}"></div></div></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== PROMOSI (Voucher) =====
+    function voucherRow(code, type, value, min, period, status, color) {
+      return `<tr class="border-b border-gray-100">
+        <td class="py-3 px-4"><span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded">${code}</span></td>
+        <td class="py-3 px-4 text-sm">${type}</td>
+        <td class="py-3 px-4 text-sm font-semibold">${value}</td>
+        <td class="py-3 px-4 text-sm text-gray-500">${min}</td>
+        <td class="py-3 px-4 text-xs text-gray-500">${period}</td>
+        <td class="py-3 px-4"><span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:${color}22;color:${color}">${status}</span></td></tr>`;
+    }
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">11 · Promosi & Voucher</div>
+      <div class="board">${browserBar('/promotions')}
+      <div class="flex">${sidebar('Promosi')}
+        <main class="flex-1">${topbar('Promosi & Voucher')}
+          <div class="p-8">
+            <div class="flex justify-between mb-5">
+              <div class="flex gap-2">
+                ${['Semua','Aktif','Terjadwal','Kadaluarsa'].map((t,i)=>`<button class="px-4 py-2 rounded-lg text-sm ${i===0?'bg-brand-purple text-white':'bg-white border border-gray-200 text-gray-600'}">${t}</button>`).join('')}
+              </div>
+              <button class="bg-brand-purple text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2">${icon('plus','w-4 h-4')} Buat Voucher</button>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-gray-50"><tr class="text-left text-xs text-gray-500 uppercase">
+                  <th class="py-3 px-4">Kode</th><th class="py-3 px-4">Tipe</th><th class="py-3 px-4">Nilai</th><th class="py-3 px-4">Min. Belanja</th><th class="py-3 px-4">Masa Aktif</th><th class="py-3 px-4">Status</th></tr></thead>
+                <tbody>
+                  ${voucherRow('HEMAT10','Diskon %','10% (maks 40rb)','Rp 50.000','1 - 30 Sep 2025','Aktif','#22C55E')}
+                  ${voucherRow('GROSIR15','Diskon %','15%','Rp 200.000','1 - 15 Sep 2025','Aktif','#22C55E')}
+                  ${voucherRow('GRATISONGKIR','Ongkir','Maks Rp 15.000','Rp 75.000','1 - 30 Sep 2025','Aktif','#22C55E')}
+                  ${voucherRow('LEBARAN25','Diskon Rp','Rp 25.000','Rp 100.000','1 - 10 Okt 2025','Terjadwal','#F8B800')}
+                  ${voucherRow('NEWUSER','Diskon Rp','Rp 20.000','Rp 30.000','1 - 20 Agu 2025','Kadaluarsa','#9CA3AF')}
+                </tbody>
+              </table>
+            </div>
+            <div class="bg-brand-purple-light rounded-2xl p-4 mt-5 text-xs text-brand-purple-dark">
+              <p class="font-semibold flex items-center gap-1.5">${icon('help','w-4 h-4')} Aturan Voucher</p>
+              <p class="mt-1">Maks. 1 voucher diskon + 1 voucher ongkir per pesanan · sesama diskon tidak bisa digabung · hanya berlaku dalam masa aktif · tunduk minimum belanja & kuota.</p>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    // ===== PENGATURAN =====
+    boards.push(`<div class="w-full max-w-[1280px]"><div class="board-label">12 · Pengaturan Toko</div>
+      <div class="board">${browserBar('/settings')}
+      <div class="flex">${sidebar('Pengaturan')}
+        <main class="flex-1">${topbar('Pengaturan')}
+          <div class="p-8 grid grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-gray-200 p-6">
+              <h3 class="font-bold mb-4 flex items-center gap-2 text-brand-purple">${icon('store','w-5 h-5')}<span class="text-gray-900">Informasi Toko</span></h3>
+              <label class="block text-sm font-medium mb-2">Nama Toko</label>
+              <input class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm mb-4" value="MOOA MARKET" />
+              <label class="block text-sm font-medium mb-2">Alamat</label>
+              <input class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm mb-4" value="Watampone, Kab. Bone, Sulawesi Selatan" />
+              <label class="block text-sm font-medium mb-2">Nomor Kontak</label>
+              <input class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm" value="+62 811-2222-3333" />
+            </div>
+            <div class="space-y-6">
+              <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <h3 class="font-bold mb-4 flex items-center gap-2 text-brand-purple">${icon('clockOutline','w-5 h-5')}<span class="text-gray-900">Jam Operasional</span></h3>
+                <div class="flex items-center justify-between mb-2"><span class="text-sm">Senin - Jumat</span><span class="text-sm font-medium">08:00 - 21:00</span></div>
+                <div class="flex items-center justify-between mb-2"><span class="text-sm">Sabtu - Minggu</span><span class="text-sm font-medium">08:00 - 22:00</span></div>
+                <div class="flex items-center justify-between"><span class="text-sm">Status</span><span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-100 text-green-600">Buka</span></div>
+              </div>
+              <div class="bg-white rounded-2xl border border-gray-200 p-6">
+                <h3 class="font-bold mb-4 flex items-center gap-2 text-brand-purple">${icon('image','w-5 h-5')}<span class="text-gray-900">Banner Promo</span></h3>
+                <div class="border-2 border-dashed border-gray-300 rounded-xl h-28 flex flex-col items-center justify-center text-gray-400">
+                  ${icon('image','w-8 h-8')}<span class="text-xs mt-1">Upload banner</span></div>
+              </div>
+              <button class="w-full bg-brand-purple text-white font-semibold py-3 rounded-xl">Simpan Pengaturan</button>
+            </div>
+          </div>
+        </main>
+      </div></div></div>`);
+
+    document.getElementById('boards').innerHTML = boards.join('');
+  </script>
+</body>
+</html>
